@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | EduManage</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--navy:#111827;--gold:#e5e7eb;--paper:#ffffff;--line:#e5e7eb;--muted:#6b7280}
+body{background:var(--paper);color:#1c2333;font-family:'Inter',system-ui,sans-serif}
+h2,h5,.logo,.num{font-family:'Inter',sans-serif;font-weight:600}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:var(--navy);border-right:4px solid var(--gold);padding:28px 14px}
+.logo{color:#fff;font-size:25px;text-align:center;margin-bottom:32px}
+.logo i{color:var(--gold)}
+.sidebar a{display:block;color:#c9d0df;text-decoration:none;padding:11px 14px;margin-bottom:6px;border-radius:3px}
+.sidebar a i{width:28px}
+.sidebar a:hover{background:rgba(255,255,255,.08);color:#fff}
+.sidebar a.active{background:var(--gold);color:var(--navy);font-weight:600}
+.main{margin-left:250px;padding:30px}
+.topbar{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;border-bottom:3px double var(--gold);padding-bottom:16px;margin-bottom:24px}
+.topbar h2{font-size:36px;margin:0;color:var(--navy)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions .btn{border-radius:3px;font-weight:600}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:#374151;color:#fff}
+.card-x{background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:4px;padding:22px;margin-bottom:20px}
+.card-x h5{font-size:22px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:0}
+.stats div{padding:20px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats i{color:var(--gold);font-size:22px}
+.stats span{display:block;color:var(--muted)}
+.num{display:block;font-size:44px;line-height:1.1}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.chart-box{height:280px;position:relative}
+.table th{color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick a{text-align:center;text-decoration:none;color:var(--navy);border:1px solid var(--line);border-radius:3px;padding:18px 8px;font-weight:600}
+.quick a i{display:block;font-size:22px;margin-bottom:8px;color:var(--gold)}
+.quick a:hover{background:var(--navy);color:#fff}
+@media(max-width:1000px){.charts{grid-template-columns:minmax(0,1fr)}.quick{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+.sidebar{position:static;width:100%;border-right:0;border-bottom:4px solid var(--gold)}
+.main{margin-left:0;padding:16px}
+.stats{grid-template-columns:1fr}
+.stats div+div{border-left:0;border-top:1px solid var(--line)}
+}
+.sidebar{background:#fafafa;border-right:1px solid var(--line)}
+.logo,.logo i{color:#111827;font-size:20px}
+.sidebar a{color:#4b5563;border-radius:8px}
+.sidebar a:hover{background:#f3f4f6;color:#111827}
+.sidebar a.active{background:#111827;color:#fff}
+.topbar{border-bottom:1px solid var(--line)}
+.topbar h2{font-size:26px}
+.actions .btn,.quick a{border-radius:8px}
+.card-x{border:1px solid var(--line);border-radius:12px}
+.card-x h5{font-size:16px;border:0;padding:0}
+.stats i,.quick a i{color:#6b7280}
+.quick a:hover i{color:#fff}
+.num{font-size:36px}
+@media(max-width:768px){.sidebar{border-right:0;border-bottom:1px solid var(--line)}}
+body{background:#f5f9ff}
+.sidebar{background:#1d4ed8;border:0}
+.logo,.logo i,.sidebar a,.sidebar a:hover{color:#fff}
+.sidebar a:hover{background:rgba(255,255,255,.14)}
+.sidebar a.active{background:#fff;color:#1d4ed8;font-weight:600}
+.card-x{background:#fff;border-color:#dbeafe;box-shadow:0 4px 16px rgba(29,78,216,.07)}
+.topbar h2,.num,.quick a,.card-x h5{color:#1e3a8a}
+.btn-navy,.quick a:hover{background:#1d4ed8;color:#fff}
+.btn-navy:hover{background:#1e40af;color:#fff}
+.stats i,.quick a i{color:#2563eb}
+.quick a{border-color:#bfdbfe}
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+    <div class="logo"><i class="fas fa-graduation-cap"></i> EduManage</div>
+    <a href="{% url 'dashboard' %}" class="active"><i class="fas fa-home"></i> Dashboard</a>
+    <a href="{% url 'student_list' %}"><i class="fas fa-user-graduate"></i> Student List</a>
+    <a href="{% url 'add_student' %}"><i class="fas fa-user-plus"></i> Add Student</a>
+    <a href="{% url 'teacher_list' %}"><i class="fas fa-chalkboard-teacher"></i> Teacher List</a>
+    <a href="{% url 'add_teacher' %}"><i class="fas fa-plus-circle"></i> Add Teacher</a>
+</nav>
+
+<main class="main">
+    <header class="topbar">
+        <div>
+            <h2>Dashboard</h2>
+            <p class="text-muted mb-0">Welcome, {{ username }}!</p>
+        </div>
+        <div class="actions">
+            <a href="{% url 'profile' %}" class="btn btn-navy"><i class="fas fa-user me-1"></i> My Profile</a>
+            <a href="{% url 'change_password' %}" class="btn btn-outline-secondary"><i class="fas fa-key me-1"></i> Change Password</a>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger"><i class="fas fa-sign-out-alt me-1"></i> Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <section class="card-x stats">
+        <div><i class="fas fa-user-graduate"></i><span>Total Students</span><strong class="num">{{ total_students }}</strong></div>
+        <div><i class="fas fa-chalkboard-teacher"></i><span>Total Teachers</span><strong class="num">{{ total_teachers }}</strong></div>
+        <div><i class="fas fa-book"></i><span>Total Courses</span><strong class="num">{{ total_courses }}</strong></div>
+    </section>
+
+    <div class="charts">
+        <section class="card-x"><h5>Students by Course</h5><div class="chart-box"><canvas id="courseChart"></canvas></div></section>
+        <section class="card-x"><h5>Course Distribution</h5><div class="chart-box"><canvas id="pieChart"></canvas></div></section>
+    </div>
+
+    <section class="card-x"><h5>Monthly Student Registration</h5><div class="chart-box"><canvas id="monthlyChart"></canvas></div></section>
+
+    <section class="card-x">
+        <h5>Recent Students</h5>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead><tr><th>Name</th><th>Email</th><th>Course</th></tr></thead>
+                <tbody>
+                {% for student in recent_students %}
+                    <tr><td>{{ student.name }}</td><td>{{ student.email }}</td><td>{{ student.course }}</td></tr>
+                {% empty %}
+                    <tr><td colspan="3" class="text-center text-muted">No students found.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card-x">
+        <h5>Quick Actions</h5>
+        <div class="quick">
+            <a href="{% url 'add_student' %}"><i class="fas fa-user-plus"></i>Add Student</a>
+            <a href="{% url 'student_list' %}"><i class="fas fa-users"></i>View Students</a>
+            <a href="{% url 'add_teacher' %}"><i class="fas fa-chalkboard-teacher"></i>Add Teacher</a>
+            <a href="{% url 'teacher_list' %}"><i class="fas fa-list"></i>View Teachers</a>
+        </div>
+    </section>
+</main>
+
+<script>
+const courseLabels = [{% for item in course_data %}"{{ item.course|escapejs }}",{% endfor %}];
+const courseTotals = [{% for item in course_data %}{{ item.total }},{% endfor %}];
+const monthLabels = [{% for item in monthly_data %}"{{ item.month|date:'M Y' }}",{% endfor %}];
+const monthTotals = [{% for item in monthly_data %}{{ item.total }},{% endfor %}];
+
+const base = {responsive: true, maintainAspectRatio: false};
+
+new Chart(document.getElementById('courseChart'), {
+    type: 'bar',
+    data: {labels: courseLabels, datasets: [{label: 'Students', data: courseTotals, backgroundColor: '#2563eb', borderRadius: 8}]},
+    options: base
+});
+
+new Chart(document.getElementById('pieChart'), {
+    type: 'doughnut',
+    data: {labels: courseLabels, datasets: [{data: courseTotals, backgroundColor: ['#1e3a8a','#2563eb','#60a5fa','#93c5fd','#0ea5e9','#bfdbfe']}]},
+    options: base
+});
+
+new Chart(document.getElementById('monthlyChart'), {
+    type: 'line',
+    data: {labels: monthLabels, datasets: [{label: 'New Students', data: monthTotals, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.12)', fill: true, tension: 0.35}]},
+    options: base
+});
+</script>
+</body>
+</html>

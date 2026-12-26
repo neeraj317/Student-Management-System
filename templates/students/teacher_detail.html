@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Details | EduManage</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{background:#f5f9ff;font-family:'Inter',system-ui,sans-serif}
+.topnav{background:#1d4ed8;padding:14px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.topnav a{color:#fff;text-decoration:none;font-weight:600}
+.wrap{max-width:720px;margin:36px auto}
+.detail-card{background:#fff;border:1px solid #dbeafe;border-radius:12px;padding:32px;box-shadow:0 4px 16px rgba(29,78,216,.07)}
+h2{color:#1e3a8a;font-weight:600}
+dl{display:grid;grid-template-columns:130px minmax(0,1fr);margin:24px 0}
+dt,dd{padding:12px 0;margin:0;border-bottom:1px solid #dbeafe}
+dt{color:#6b7280;font-weight:500}
+dd{overflow-wrap:anywhere}
+.btn{padding:10px 18px;border-radius:8px}
+.btn-primary{background:#1d4ed8;border-color:#1d4ed8}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+    <a href="{% url 'dashboard' %}">EduManage</a>
+    <a href="{% url 'teacher_list' %}">Teacher List</a>
+</nav>
+
+<div class="container wrap">
+    <div class="detail-card">
+        <h2>{{ teacher.name }}</h2>
+        <p class="text-muted mb-0">Teacher details</p>
+
+        <dl>
+            <dt>Subject</dt><dd>{{ teacher.subject }}</dd>
+            <dt>Salary</dt><dd>{{ teacher.salary }}</dd>
+        </dl>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'edit_teacher' teacher.id %}" class="btn btn-primary">Edit Teacher</a>
+            <a href="{% url 'teacher_list' %}" class="btn btn-outline-secondary">Back to Teacher List</a>
+
+            <form method="POST" action="{% url 'delete_teacher' teacher.id %}" class="ms-auto">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger"
+                        onclick="return confirm('Are you sure you want to delete this teacher?')">
+                    Delete Teacher
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
