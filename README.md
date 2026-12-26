@@ -42,4 +42,3 @@ It helps manage student and teacher records.
 ```bash
 python manage.py runserver
 
-SECRET_KEY = 'django-insecure-lxr^6*0zbyaw5wqig4qhc$9=uk5&hlu-k-1t!a@+lk&=)(=fof'
