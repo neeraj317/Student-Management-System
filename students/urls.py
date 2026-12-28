@@ -44,5 +44,6 @@ urlpatterns = [
     path('change-password-done/', auth_views.PasswordChangeDoneView.as_view(template_name='students/password_change_done.html'), name='password_change_done'),
 
     path('profile/', views.profile, name='profile'),
-]
 
+    path('register/', views.register_view, name='register'),
+]

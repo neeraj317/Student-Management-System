@@ -10,6 +10,9 @@ from .models import Student, Teacher
 from .forms import StudentForm, TeacherForm, UserProfileForm
 
 
+from .forms import RegisterForm
+
+
 
 # DASHBOARD
 @login_required
@@ -264,3 +267,16 @@ def profile(request):
     return render(request, 'students/profile.html', {
         'form': form
     })
+
+def register_view(request):
+    if request.method == 'POST':
+        form = RegisterForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+
+    else:
+        form = RegisterForm()
+
+    return render(request, 'students/register.html', {'form': form})
